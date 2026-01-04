@@ -1,0 +1,64 @@
+
+@import "tailwindcss";
+@plugin "daisyui";
+
+
+@plugin "daisyui" {
+  themes: light --default, dark --prefersdark;
+}
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+
+
+/* @plugin "daisyui/theme" {
+  name: "light",
+  default: true;
+  --color-primary:#403f3f;
+  --p: var(--color-primary);
+} */
+/* LIGHT */
+[data-theme="light"] {
+  /* Primary */
+  --color-primary: #dbeafe;  /* blue-100 */
+  --p: var(--color-primary);
+  --pc: 0 0% 100%;
+
+  /* Secondary → Indigo-300 */
+  --color-secondary: #a5b4fc; 
+  --s: var(--color-secondary);
+  --sc: 0 0% 100%;
+
+  /* Accent → Purple-300 */
+  --color-accent: #c4b5fd;
+  --a: var(--color-accent);
+  --ac: 0 0% 100%;
+
+  /* Neutral → text / UI */
+  --color-neutral: #374151;   /* slate-700 */
+  --n: var(--color-neutral);
+  --nc: #f9fafb;             /* text/content on neutral */
+}
+
+
+/* DARK THEME */
+[data-theme="dark"] {
+  /* Primary (keep as is) */
+  --color-primary: #9ca3af;  /* gray-400 */
+  --p: var(--color-primary);
+  --pc: 0 0% 0%;             /* text on primary */
+
+  /* Secondary → Indigo-400 */
+  --color-secondary: #818cf8;
+  --s: var(--color-secondary);
+  --sc: 0 0% 0%;             /* text on secondary */
+
+  /* Accent → Purple-400 */
+  --color-accent: #a78bfa;
+  --a: var(--color-accent);
+  --ac: 0 0% 0%;             /* text on accent */
+
+  /* Neutral → text / UI → slate-300 */
+  --color-neutral: #d1d5db;
+  --n: var(--color-neutral);
+  --nc: #1f2937;             /* text/content on neutral background */
+}
